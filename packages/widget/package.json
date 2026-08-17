@@ -1,0 +1,9 @@
+{
+  "name": "@ai-helpdesk/widget",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Embeddable helpdesk widget",
+  "main": "dist/widget.js",
+  "files": ["dist", "demo.html", "README.md"],
+  "license": "MIT"
+}

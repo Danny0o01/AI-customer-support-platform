@@ -1,0 +1,16 @@
+{
+  "name": "ai-helpdesk-chat",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "npm install",
+    "dev": "echo \"Run workspace dev scripts individually\"",
+    "start:api": "npm --workspace apps/api run start",
+    "start:agent": "npm --workspace apps/agent-dashboard run start",
+    "start:widget": "npm --workspace packages/widget run start"
+  }
+}

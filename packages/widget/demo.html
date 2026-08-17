@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Helpdesk Widget Demo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; padding: 24px; margin: 0; background: #f8fafc; color: #0f172a; }
+      .info { max-width: 760px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-sizing: border-box; }
+      .note { color: #374151; }
+      .config-row { margin-bottom: 12px; }
+      .config-label { display: block; font-size: 13px; margin-bottom: 6px; color: #334155; }
+      .config-input { width: 100%; max-width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+      #reloadBtn { border: none; background: #2563eb; color: #fff; border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+      @media (max-width: 640px) {
+        body { padding: 12px; }
+        .info { padding: 14px; border-radius: 10px; }
+        h1 { font-size: 22px; margin-top: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="info">
+      <h1>Helpdesk Widget Demo</h1>
+      <p class="note">This demo loads the embeddable widget and uses the API on the configured server.</p>
+      <p><strong>Local/Localhost Testing:</strong> Ensure the API server is running on port 3000.</p>
+      <p><strong>Mobile/LAN Testing:</strong> Use your machine LAN IP (example: http://192.168.0.45:3000 and ws://192.168.0.45:3000)</p>
+      
+      <h3>Configuration</h3>
+      <div class="config-row">
+        <label class="config-label" for="companyKey">Company Key</label>
+        <input class="config-input" id="companyKey" value="techcorp_key_abc123">
+      </div>
+      <div class="config-row">
+        <label class="config-label" for="apiBaseUrl">API Base URL</label>
+        <input class="config-input" id="apiBaseUrl" value="">
+      </div>
+      <div class="config-row">
+        <label class="config-label" for="wsBaseUrl">WebSocket Base URL</label>
+        <input class="config-input" id="wsBaseUrl" value="">
+      </div>
+      <button id="reloadBtn">Reload Widget</button>
+      <p style="margin-top: 12px; font-size: 12px; color: #6B7280;">
+        💡 Tip: Set Company Key + API Base URL + WebSocket Base URL explicitly for each tenant/device.
+      </p>
+    </div>
+
+    <!-- Embeddable widget (dist/widget.js) with cache-bust in dev -->
+    <script>
+      (function loadWidgetBundle() {
+        var existing = document.getElementById('helpdesk-script');
+        if (existing) existing.remove();
+        var script = document.createElement('script');
+        script.id = 'helpdesk-script';
+        script.src = '/packages/widget/dist/widget.js?v=' + Date.now();
+        document.body.appendChild(script);
+      })();
+    </script>
+
+    <script>
+      function defaultApiBaseUrl() {
+        var host = window.location.hostname || 'localhost';
+        var protocol = window.location.protocol === 'https:' ? 'https://' : 'http://';
+        return protocol + host + ':3000';
+      }
+
+      function defaultWsBaseUrl(apiUrl) {
+        if (!apiUrl) return '';
+        return String(apiUrl).replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://');
+      }
+
+      function hydrateDefaults() {
+        var storedKey = localStorage.getItem('hdw_demo_company_key') || 'techcorp_key_abc123';
+        var storedApi = localStorage.getItem('hdw_demo_api_base_url') || defaultApiBaseUrl();
+        var storedWs = localStorage.getItem('hdw_demo_ws_base_url') || defaultWsBaseUrl(storedApi);
+        document.getElementById('companyKey').value = storedKey;
+        document.getElementById('apiBaseUrl').value = storedApi;
+        document.getElementById('wsBaseUrl').value = storedWs;
+      }
+
+      function initWidgetFromInputs() {
+        var key = (document.getElementById('companyKey').value || '').trim() || 'techcorp_key_abc123';
+        var apiUrl = (document.getElementById('apiBaseUrl').value || '').trim() || defaultApiBaseUrl();
+        var wsUrl = (document.getElementById('wsBaseUrl').value || '').trim() || defaultWsBaseUrl(apiUrl);
+
+        localStorage.setItem('hdw_demo_company_key', key);
+        localStorage.setItem('hdw_demo_api_base_url', apiUrl);
+        localStorage.setItem('hdw_demo_ws_base_url', wsUrl);
+        
+        // Re-init if widget exposes init
+        if(window.HelpdeskWidget && window.HelpdeskWidget.init){
+          window.HelpdeskWidget.init({
+            companyKey: key,
+            apiBaseUrl: apiUrl,
+            wsBaseUrl: wsUrl,
+            wsPath: "/ws"
+          });
+        } else {
+          location.reload();
+        }
+      }
+
+      document.getElementById('reloadBtn').addEventListener('click', function(){
+        sessionStorage.removeItem('helpdesk-widget-session-v1');
+        var root = document.getElementById('helpdesk-widget-root');
+        if (root) {
+          root.innerHTML = '';
+          root.removeAttribute('data-initialized');
+        }
+        var styles = document.getElementById('helpdesk-widget-styles');
+        if (styles) styles.remove();
+        initWidgetFromInputs();
+      });
+      
+      // Auto-initialize on page load
+      window.addEventListener('load', function() {
+        hydrateDefaults();
+        if(window.HelpdeskWidget && window.HelpdeskWidget.init){
+          initWidgetFromInputs();
+        }
+      });
+    </script>
+  </body>
+</html>

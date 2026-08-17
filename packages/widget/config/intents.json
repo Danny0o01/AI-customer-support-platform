@@ -1,0 +1,71 @@
+{
+  "intents": [
+    {
+      "id": "greeting",
+      "name": "Greeting",
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "thanks", "thank you"],
+      "suggested_questions": ["How can I help?", "What can I assist you with?"],
+      "escalate_by_default": false,
+      "required_fields": []
+    },
+    {
+      "id": "billing",
+      "name": "Billing & Payments",
+      "keywords": ["bill", "charge", "payment", "price", "cost", "invoice", "refund", "money", "card", "subscription"],
+      "suggested_questions": ["What's the issue with your bill?", "Do you need help with a payment?", "Is this about a refund?"],
+      "escalate_by_default": true,
+      "required_fields": ["issue_summary"]
+    },
+    {
+      "id": "account",
+      "name": "Account Issues",
+      "keywords": ["account", "login", "password", "reset", "email", "profile", "access", "locked", "username"],
+      "suggested_questions": ["Are you locked out?", "Do you need to reset your password?", "What's the account issue?"],
+      "escalate_by_default": true,
+      "required_fields": ["email_or_username"]
+    },
+    {
+      "id": "technical",
+      "name": "Technical Support",
+      "keywords": ["error", "bug", "crash", "not working", "broken", "issue", "problem", "help", "support", "fix"],
+      "suggested_questions": ["What's the error message?", "When did this start happening?", "Have you tried restarting?"],
+      "escalate_by_default": false,
+      "required_fields": ["error_description"]
+    },
+    {
+      "id": "complaint",
+      "name": "Complaints & Disputes",
+      "keywords": ["complaint", "angry", "furious", "unhappy", "terrible", "awful", "poor", "bad service", "dispute", "chargeback", "sue", "refund"],
+      "suggested_questions": ["Can you tell us more about the issue?", "When did this happen?", "What resolution are you looking for?"],
+      "escalate_by_default": true,
+      "required_fields": ["complaint_description", "desired_resolution"]
+    },
+    {
+      "id": "safety",
+      "name": "Safety & Security",
+      "keywords": ["security", "hack", "breach", "fraud", "unsafe", "malicious", "virus", "steal", "attack", "safe"],
+      "suggested_questions": ["What's the security concern?", "When did you notice this?", "Have you taken any action?"],
+      "escalate_by_default": true,
+      "required_fields": ["security_issue_summary"]
+    },
+    {
+      "id": "legal",
+      "name": "Legal Matters",
+      "keywords": ["legal", "law", "lawyer", "court", "lawsuit", "attorney", "contract", "terms", "rights"],
+      "suggested_questions": ["Can you describe the legal concern?", "Do you have documentation?", "What outcome are you seeking?"],
+      "escalate_by_default": true,
+      "required_fields": ["legal_issue_summary"]
+    },
+    {
+      "id": "delivery",
+      "name": "Delivery & Order",
+      "keywords": ["delivery", "order", "shipped", "tracking", "arrived", "missing", "late", "damaged", "package"],
+      "suggested_questions": ["What's the status of your order?", "Do you have a tracking number?", "When was it supposed to arrive?"],
+      "escalate_by_default": false,
+      "required_fields": ["order_id"]
+    }
+  ],
+  "escalation_keywords": [
+    "agent", "human", "representative", "manager", "supervisor", "escalate", "urgent", "asap", "immediately"
+  ]
+}
